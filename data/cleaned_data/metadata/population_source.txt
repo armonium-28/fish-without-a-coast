@@ -1,0 +1,3 @@
+Data file name: population.csv
+Cleaning script: scripts/cleaning.qmd
+Notes: Filtered population_unwpp.csv to the four countries and 2010–2023. Retained the ISO alpha-3 key, year, and midyear population in people.
