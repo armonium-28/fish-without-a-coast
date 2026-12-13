@@ -1,0 +1,6 @@
+Data file name: wb_aquaculture.json
+Source: Aquaculture production in metric tonnes, World Development Indicators ER.FSH.AQUA.MT. Original JSON response from the separate aquaculture API request.
+URL: https://api.worldbank.org/v2/country/ETH;ZMB;UGA;RWA/indicator/ER.FSH.AQUA.MT?date=2010:2023&format=json&per_page=100
+Date accessed: 2026-12-13
+Import script: scripts/import.qmd
+Notes: 56 country-year observations. World Bank indicator metadata: https://data.worldbank.org/indicator/ER.FSH.AQUA.MT
