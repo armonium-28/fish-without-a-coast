@@ -41,7 +41,7 @@ as processed by Our World in Data. Availability can exceed food actually eaten.
 Variable: farmed_share_pct
 Type: continuous
 Definition: Aquaculture tonnes divided by total domestic production tonnes,
-multiplied by 100. Units are percentage points on a 0–100 scale.
+multiplied by 100. Units are percent on a 0–100 scale.
 
 Variable: water_area_km2
 Type: continuous
