@@ -1,4 +1,134 @@
 ---
 title: "Import source data"
+author: "Armonium Simachew"
 format: html
+params:
+  refresh_annual: false
 ---
+
+Each annual source supplies a different measure. I kept the original API
+responses and publisher CSVs so the same rows can be rebuilt later. The default
+render inspects those snapshots. Set `refresh_annual` to `true` to test the four
+live annual sources without replacing the dated snapshots.
+
+## World Bank capture and aquaculture
+
+Lecture 7's TVmaze example sends a request, reads the response body, and parses
+it into an R list. The World Bank response has its page information in the first
+item and its observations in the second. Capture and aquaculture have separate
+indicator IDs and separate requests.
+
+```{r}
+library(httr2)
+library(jsonlite)
+library(readr)
+library(rvest)
+library(dplyr)
+library(stringr)
+
+countries <- c("ETH", "ZMB", "UGA", "RWA")
+study_years <- 2010:2023
+capture_url <- "https://api.worldbank.org/v2/country/ETH;ZMB;UGA;RWA/indicator/ER.FSH.CAPT.MT?date=2010:2023&format=json&per_page=100"
+aquaculture_url <- "https://api.worldbank.org/v2/country/ETH;ZMB;UGA;RWA/indicator/ER.FSH.AQUA.MT?date=2010:2023&format=json&per_page=100"
+
+if (params$refresh_annual) {
+  capture_text <- request(capture_url) |>
+    req_perform() |>
+    resp_body_string()
+  aquaculture_text <- request(aquaculture_url) |>
+    req_perform() |>
+    resp_body_string()
+} else {
+  capture_text <- paste(readLines("../data/imported_data/wb_capture.json", warn = FALSE), collapse = "\n")
+  aquaculture_text <- paste(readLines("../data/imported_data/wb_aquaculture.json", warn = FALSE), collapse = "\n")
+}
+
+capture_payload <- parse_json(capture_text)
+aquaculture_payload <- parse_json(aquaculture_text)
+
+capture_payload[[1]]
+aquaculture_payload[[1]]
+str(capture_payload[[2]][[1]])
+str(aquaculture_payload[[2]][[1]])
+
+stopifnot(
+  capture_payload[[1]]$pages == 1,
+  aquaculture_payload[[1]]$pages == 1,
+  length(capture_payload[[2]]) == 56,
+  length(aquaculture_payload[[2]]) == 56,
+  capture_payload[[2]][[1]]$indicator$id == "ER.FSH.CAPT.MT",
+  aquaculture_payload[[2]][[1]]$indicator$id == "ER.FSH.AQUA.MT"
+)
+```
+
+## UN population and FAO food availability
+
+The Lecture 5 file-import example uses `read_csv()` to read country-year
+records. The two Our World in Data files use the same key columns. Their value
+columns measure people and annual kilograms of fish available for food per
+person, respectively.
+
+```{r}
+population_input <- "../data/imported_data/population_unwpp.csv"
+food_input <- "../data/imported_data/fish_food_supply.csv"
+
+if (params$refresh_annual) {
+  population_input <- "https://ourworldindata.org/grapher/population-unwpp.csv?v=1&csvType=full&useColumnShortNames=false"
+  food_input <- "https://ourworldindata.org/grapher/fish-and-seafood-consumption-per-capita.csv?v=1&csvType=full&useColumnShortNames=false"
+}
+
+population <- read_csv(population_input, show_col_types = FALSE)
+food_supply <- read_csv(food_input, show_col_types = FALSE)
+
+population_scope <- population |>
+  filter(Code %in% countries, Year %in% study_years)
+food_scope <- food_supply |>
+  filter(Code %in% countries, Year %in% study_years)
+
+stopifnot(
+  "Population (historical estimates)" %in% names(population),
+  "Fish and seafood supply per person" %in% names(food_supply),
+  nrow(population_scope) == 56,
+  nrow(food_scope) == 56
+)
+
+tibble(
+  source = c("UN population", "FAO fish available for food"),
+  original_rows = c(nrow(population), nrow(food_supply)),
+  rows_in_scope = c(nrow(population_scope), nrow(food_scope))
+)
+```
+
+## Archived country profiles
+
+The Factbook's 2025 profiles were opened individually in the browser. The archive
+returned HTTP 403 to direct R requests, so each saved file contains the original
+area subfields captured from its country page. This follows the local HTML
+fallback shown in Lecture 8. The selector uses each line's label to keep the
+water entry aligned with the correct field.
+
+```{r}
+read_water_line <- function(path) {
+  lines <- read_html(path) |>
+    html_elements(".sub .ln")
+  labels <- lines |>
+    html_element(".pk") |>
+    html_text2()
+  water_line <- lines[which(labels == "water:")] |>
+    html_text2()
+  stopifnot(length(water_line) == 1, str_detect(water_line, "^water: [0-9,]+ sq km$"))
+  water_line
+}
+
+water_check <- tibble(
+  country_code = countries,
+  water_text = c(
+    read_water_line("../data/imported_data/factbook_eth_area.html"),
+    read_water_line("../data/imported_data/factbook_zmb_area.html"),
+    read_water_line("../data/imported_data/factbook_uga_area.html"),
+    read_water_line("../data/imported_data/factbook_rwa_area.html")
+  )
+)
+
+water_check
+```
