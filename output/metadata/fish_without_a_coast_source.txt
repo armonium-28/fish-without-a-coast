@@ -1,0 +1,11 @@
+Data file name: fish_without_a_coast.csv
+Cleaning script: scripts/cleaning.qmd
+
+Annual inputs: data/cleaned_data/capture.csv, data/cleaned_data/aquaculture.csv,
+data/cleaned_data/population.csv, data/cleaned_data/fish_food_supply.csv
+Country input: data/cleaned_data/water_area.csv
+
+The annual inputs are matched by ISO alpha-3 code and calendar year. Archived
+water area is matched by country code. The final file contains 56 rows and nine
+columns, with no missing data cells in this release. The source files describe
+acquisition, attribution, units and snapshot dates.
