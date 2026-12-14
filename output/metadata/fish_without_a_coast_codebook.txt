@@ -9,7 +9,7 @@ Unique key: country_code and year
 
 Variable: country_code
 Type: nominal
-Definition: The three-letter ISO alpha-3 code I used for each country. ETH is Ethiopia, ZMB is Zambia, UGA is Uganda, and RWA is Rwanda.
+Definition: The ISO alpha-3 code for the country. ETH is Ethiopia, ZMB is Zambia, UGA is Uganda, and RWA is Rwanda.
 
 Variable: year
 Type: discrete
@@ -29,7 +29,7 @@ Definition: The UN World Population Prospects midyear estimate, in people.
 
 Variable: domestic_production_kg_per_person
 Type: continuous
-Definition: Wild capture and farmed production are added, converted to kilograms by multiplying by 1,000, and divided by midyear population. Units are kg/person/year.
+Definition: Add wild capture and farmed production. Multiply by 1,000 to convert metric tons to kilograms, then divide by midyear population. Units are kg/person/year.
 
 Variable: fish_food_kg_per_person
 Type: continuous
