@@ -1,0 +1,6 @@
+Data file name: factbook_eth.html
+Source: I saved the full Ethiopia profile shown in The Factbook’s 2025 archive.
+URL: https://www.thefactbook.org/ethiopia
+Date accessed: 2026-12-13
+Import script: scripts/import.qmd
+Notes: The geography section lists 7,730 square kilometers of water.

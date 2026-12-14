@@ -13,7 +13,6 @@ library(jsonlite)
 library(readr)
 library(rvest)
 library(dplyr)
-library(stringr)
 
 countries <- c("ETH", "ZMB", "UGA", "RWA")
 study_years <- 2010:2023
@@ -115,36 +114,40 @@ nrow(food_scope)
 ```
 
 
-## Archived country profiles
+## 2025 Factbook pages
 
-The Factbook's 2025 profiles were opened individually in the browser. The archive
-returned HTTP 403 to direct R requests, so each saved file contains the original
-area subfields captured from its country page. This follows the local HTML
-fallback shown in Lecture 8. The selector uses each line's label to keep the
-water entry aligned with the correct field.
+I saved the full country pages in Edge after the Factbook returned 403 when I
+tried to open them in R. I check the page titles here and pull the water areas
+in the cleaning script.
 
 ```{r}
-read_water_line <- function(path) {
-  lines <- read_html(path) |>
-    html_elements(".sub .ln")
-  labels <- lines |>
-    html_element(".pk") |>
-    html_text2()
-  water_line <- lines[which(labels == "water:")] |>
-    html_text2()
-  stopifnot(length(water_line) == 1, str_detect(water_line, "^water: [0-9,]+ sq km$"))
-  water_line
+# try each page in R and use my browser copy if the request fails
+open_factbook <- function(url, path, country) {
+  tryCatch(
+    suppressWarnings(read_html(url)),
+    error = function(e) {
+      message("The Factbook page did not open in R, so I used my saved page for ", country, ".")
+      read_html(path)
+    }
+  )
 }
 
-water_check <- tibble(
-  country_code = countries,
-  water_text = c(
-    read_water_line("../data/imported_data/factbook_eth_area.html"),
-    read_water_line("../data/imported_data/factbook_zmb_area.html"),
-    read_water_line("../data/imported_data/factbook_uga_area.html"),
-    read_water_line("../data/imported_data/factbook_rwa_area.html")
-  )
+ethiopia <- open_factbook(
+  "https://www.thefactbook.org/ethiopia", "../data/imported_data/factbook_eth.html", "Ethiopia"
+)
+zambia <- open_factbook(
+  "https://www.thefactbook.org/zambia", "../data/imported_data/factbook_zmb.html", "Zambia"
+)
+uganda <- open_factbook(
+  "https://www.thefactbook.org/uganda", "../data/imported_data/factbook_uga.html", "Uganda"
+)
+rwanda <- open_factbook(
+  "https://www.thefactbook.org/rwanda", "../data/imported_data/factbook_rwa.html", "Rwanda"
 )
 
-water_check
+# check that I opened the country profiles
+ethiopia |> html_element("title") |> html_text2()
+zambia |> html_element("title") |> html_text2()
+uganda |> html_element("title") |> html_text2()
+rwanda |> html_element("title") |> html_text2()
 ```

@@ -1,6 +1,0 @@
-Data file name: factbook_zmb_area.html
-Source: 2025 CIA World Factbook profile for Zambia, archived by The Factbook. This HTML fragment preserves the original Geography Area subfields captured in a browser. The direct R request received an HTTP 403 access block.
-URL: https://www.thefactbook.org/zambia
-Date accessed: 2026-12-13
-Import script: scripts/import.qmd
-Notes: The water entry is 9,220 square kilometres. The field is used as fixed country context.

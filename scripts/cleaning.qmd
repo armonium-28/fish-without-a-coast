@@ -87,7 +87,7 @@ string cleanup retains the number and removes commas before conversion. The
 ```{r}
 read_water_area <- function(path) {
   lines <- read_html(path) |>
-    html_elements(".sub .ln")
+    html_elements("#section-geography .sub .ln")
   labels <- lines |>
     html_element(".pk") |>
     html_text2()
@@ -104,10 +104,10 @@ read_water_area <- function(path) {
 water_area <- tibble(
   country_code = countries,
   water_area_km2 = c(
-    read_water_area("../data/imported_data/factbook_eth_area.html"),
-    read_water_area("../data/imported_data/factbook_zmb_area.html"),
-    read_water_area("../data/imported_data/factbook_uga_area.html"),
-    read_water_area("../data/imported_data/factbook_rwa_area.html")
+    read_water_area("../data/imported_data/factbook_eth.html"),
+    read_water_area("../data/imported_data/factbook_zmb.html"),
+    read_water_area("../data/imported_data/factbook_uga.html"),
+    read_water_area("../data/imported_data/factbook_rwa.html")
   )
 )
 ```

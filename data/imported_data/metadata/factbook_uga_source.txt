@@ -1,0 +1,6 @@
+Data file name: factbook_uga.html
+Source: I saved the 2025 Uganda page from The Factbook, including its geography section.
+URL: https://www.thefactbook.org/uganda
+Date accessed: 2026-12-13
+Import script: scripts/import.qmd
+Notes: The water entry gives 43,938 square kilometers, the largest value in my four-country table.
