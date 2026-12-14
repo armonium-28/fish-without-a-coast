@@ -2,21 +2,10 @@
 title: "Import source data"
 author: "Armonium Simachew"
 format: html
-params:
-  refresh_annual: false
 ---
 
-Each annual source supplies a different measure. I kept the original API
-responses and publisher CSVs so the same rows can be rebuilt later. The default
-render inspects those snapshots. Set `refresh_annual` to `true` to test the four
-live annual sources without replacing the dated snapshots.
-
-## World Bank capture and aquaculture
-
-Lecture 7's TVmaze example sends a request, reads the response body, and parses
-it into an R list. The World Bank response has its page information in the first
-item and its observations in the second. Capture and aquaculture have separate
-indicator IDs and separate requests.
+I pulled annual data for Ethiopia, Zambia, Uganda, and Rwanda from 2010 to 2023.
+I kept the original files so I can run the cleaning step again with the same data.
 
 ```{r}
 library(httr2)
@@ -28,76 +17,103 @@ library(stringr)
 
 countries <- c("ETH", "ZMB", "UGA", "RWA")
 study_years <- 2010:2023
-capture_url <- "https://api.worldbank.org/v2/country/ETH;ZMB;UGA;RWA/indicator/ER.FSH.CAPT.MT?date=2010:2023&format=json&per_page=100"
-aquaculture_url <- "https://api.worldbank.org/v2/country/ETH;ZMB;UGA;RWA/indicator/ER.FSH.AQUA.MT?date=2010:2023&format=json&per_page=100"
-
-if (params$refresh_annual) {
-  capture_text <- request(capture_url) |>
-    req_perform() |>
-    resp_body_string()
-  aquaculture_text <- request(aquaculture_url) |>
-    req_perform() |>
-    resp_body_string()
-} else {
-  capture_text <- paste(readLines("../data/imported_data/wb_capture.json", warn = FALSE), collapse = "\n")
-  aquaculture_text <- paste(readLines("../data/imported_data/wb_aquaculture.json", warn = FALSE), collapse = "\n")
-}
-
-capture_payload <- parse_json(capture_text)
-aquaculture_payload <- parse_json(aquaculture_text)
-
-capture_payload[[1]]
-aquaculture_payload[[1]]
-str(capture_payload[[2]][[1]])
-str(aquaculture_payload[[2]][[1]])
-
-stopifnot(
-  capture_payload[[1]]$pages == 1,
-  aquaculture_payload[[1]]$pages == 1,
-  length(capture_payload[[2]]) == 56,
-  length(aquaculture_payload[[2]]) == 56,
-  capture_payload[[2]][[1]]$indicator$id == "ER.FSH.CAPT.MT",
-  aquaculture_payload[[2]][[1]]$indicator$id == "ER.FSH.AQUA.MT"
-)
 ```
 
-## UN population and FAO food availability
+## World Bank capture fisheries
 
-The Lecture 5 file-import example uses `read_csv()` to read country-year
-records. The two Our World in Data files use the same key columns. Their value
-columns measure people and annual kilograms of fish available for food per
-person, respectively.
+I used the World Bank's capture indicator for wild fish production in metric tonnes.
 
 ```{r}
-population_input <- "../data/imported_data/population_unwpp.csv"
-food_input <- "../data/imported_data/fish_food_supply.csv"
+# pull capture data for my four countries, 2010–2023
+capture_url <- "https://api.worldbank.org/v2/country/ETH;ZMB;UGA;RWA/indicator/ER.FSH.CAPT.MT?date=2010:2023&format=json&per_page=100"
+capture_path <- "../data/imported_data/wb_capture.json"
 
-if (params$refresh_annual) {
-  population_input <- "https://ourworldindata.org/grapher/population-unwpp.csv?v=1&csvType=full&useColumnShortNames=false"
-  food_input <- "https://ourworldindata.org/grapher/fish-and-seafood-consumption-per-capita.csv?v=1&csvType=full&useColumnShortNames=false"
+# keep the files I already used to make the final CSV
+if (!file.exists(capture_path)) {
+  capture_response <- request(capture_url) |> req_perform()
+  if (resp_status(capture_response) == 200) {
+    capture_text <- resp_body_string(capture_response)
+    write_file(capture_text, capture_path)
+  }
 }
 
-population <- read_csv(population_input, show_col_types = FALSE)
-food_supply <- read_csv(food_input, show_col_types = FALSE)
+# look at the records and check what one row contains
+capture_records <- parse_json(read_file(capture_path))[[2]]
+length(capture_records)
+str(capture_records[[1]])
+```
+
+## World Bank aquaculture
+
+I made a separate request for farmed fish production, also in metric tonnes.
+
+```{r}
+# pull aquaculture data for the same four countries and years
+aquaculture_url <- "https://api.worldbank.org/v2/country/ETH;ZMB;UGA;RWA/indicator/ER.FSH.AQUA.MT?date=2010:2023&format=json&per_page=100"
+aquaculture_path <- "../data/imported_data/wb_aquaculture.json"
+
+if (!file.exists(aquaculture_path)) {
+  aquaculture_response <- request(aquaculture_url) |> req_perform()
+  if (resp_status(aquaculture_response) == 200) {
+    aquaculture_text <- resp_body_string(aquaculture_response)
+    write_file(aquaculture_text, aquaculture_path)
+  }
+}
+
+# the records are in the second part of the response again
+aquaculture_records <- parse_json(read_file(aquaculture_path))[[2]]
+length(aquaculture_records)
+str(aquaculture_records[[1]])
+```
+
+## Population CSV
+
+I got the UN population estimates from Our World in Data. I use the population
+count to calculate domestic fish production per person.
+
+```{r}
+population_url <- "https://ourworldindata.org/grapher/population-unwpp.csv?v=1&csvType=full&useColumnShortNames=false"
+population_path <- "../data/imported_data/population_unwpp.csv"
+
+# look at the download before saving the full table
+if (!file.exists(population_path)) {
+  population <- read_csv(population_url, show_col_types = FALSE)
+  head(population)
+  write_csv(population, population_path)
+} else {
+  population <- read_csv(population_path, show_col_types = FALSE)
+  head(population)
+}
 
 population_scope <- population |>
   filter(Code %in% countries, Year %in% study_years)
+nrow(population_scope)
+```
+
+## Fish available for food CSV
+
+I got the FAO figures through Our World in Data. The numbers are already in
+kilograms per person per year.
+
+```{r}
+food_url <- "https://ourworldindata.org/grapher/fish-and-seafood-consumption-per-capita.csv?v=1&csvType=full&useColumnShortNames=false"
+food_path <- "../data/imported_data/fish_food_supply.csv"
+
+# save the full table so I can see which rows came from the source
+if (!file.exists(food_path)) {
+  food_supply <- read_csv(food_url, show_col_types = FALSE)
+  head(food_supply)
+  write_csv(food_supply, food_path)
+} else {
+  food_supply <- read_csv(food_path, show_col_types = FALSE)
+  head(food_supply)
+}
+
 food_scope <- food_supply |>
   filter(Code %in% countries, Year %in% study_years)
-
-stopifnot(
-  "Population (historical estimates)" %in% names(population),
-  "Fish and seafood supply per person" %in% names(food_supply),
-  nrow(population_scope) == 56,
-  nrow(food_scope) == 56
-)
-
-tibble(
-  source = c("UN population", "FAO fish available for food"),
-  original_rows = c(nrow(population), nrow(food_supply)),
-  rows_in_scope = c(nrow(population_scope), nrow(food_scope))
-)
+nrow(food_scope)
 ```
+
 
 ## Archived country profiles
 

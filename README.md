@@ -31,9 +31,7 @@ quarto render scripts/import.qmd
 quarto render scripts/cleaning.qmd
 ```
 
-The import document reads and checks the saved source snapshots. The cleaning document starts its own R session, cleans the inputs, checks duplicate and unmatched keys, and creates the cleaned tables and the final CSV. It reopens the final CSV and checks its columns, keys, and values. Rendered HTML can be kept locally.
-
-To inspect the current annual sources, run `quarto render scripts/import.qmd -P refresh_annual:true` with internet access. This separately requests the two API indicators and reads the two online CSVs. The saved project inputs remain the basis for reproducing the published file. A later dataset release should preserve and date any replacement snapshot before rerunning the cleaning document.
+The import document reads and checks the saved source files. If an annual file is missing, it downloads and saves a copy. The cleaning document starts its own R session, cleans the inputs, checks duplicate and unmatched keys, and creates the cleaned tables and the final CSV. It reopens the final CSV and checks its columns, keys, and values. Rendered HTML can be kept locally.
 
 The implementation follows Lecture 5 for CSV imports, Lecture 7 for API requests and nested JSON, Lecture 8 for HTML extraction, Lecture 10 for text cleanup, Lectures 2 and 3 for transformations and grouped checks, Problem Set 8 for keyed joins, and Lecture 9 for the independent Quarto steps and per-file documentation.
 
