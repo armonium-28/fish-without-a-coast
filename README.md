@@ -29,7 +29,16 @@ The first script checks the source files and downloads any missing annual files.
 
 ## What I found
 
-All four countries had higher domestic production per person and higher fish availability per person in 2023 than in 2010. Most of Zambia's gain in domestic production by weight came from aquaculture, about 80%. Zambia went from producing 7.91 kg per person to 9.65 kg per person. Fish available for food went from 6.56 to 12.89 kg per person. Trade, other uses, and losses can all affect the difference.
+From 2010 to 2023, farming accounted for about 80% of Zambia's increase in total fish production by weight. Wild catch accounted for most of the increase in Ethiopia, Uganda, and Rwanda. I calculated each share by dividing the change in wild catch or farmed production by the change in their combined tonnage.
+
+| Country | Wild share of production increase | Farmed share of production increase | Years production per person rose | Years food availability also rose |
+|---|---:|---:|---:|---:|
+| Ethiopia | 99.6% | 0.4% | 9 of 13 | 6 of 9 |
+| Zambia | 20.4% | 79.6% | 9 of 13 | 5 of 9 |
+| Uganda | 89.6% | 10.4% | 5 of 13 | 4 of 5 |
+| Rwanda | 73.6% | 26.4% | 10 of 13 | 8 of 10 |
+
+Across the four countries, fish available for food per person also rose in 23 of the 33 country-years when production per person rose, about 70% of the time. I compared each year with the previous year in the same country, so the first comparison is 2011 against 2010. Trade, other uses, and losses can affect how much fish is available for food. These data can't tell which of those factors explains a particular gap.
 
 ## License and credits
 
