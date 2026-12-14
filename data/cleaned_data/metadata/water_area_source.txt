@@ -1,3 +1,3 @@
 Data file name: water_area.csv
 Cleaning script: scripts/cleaning.qmd
-Notes: Parsed the saved Geography Area HTML fragments for Ethiopia, Zambia, Uganda, and Rwanda. Retained one labeled water-area measurement per ISO alpha-3 code and converted it to numeric square kilometres.
+Notes: I opened each of the four saved Factbook pages and picked the line labeled water under Geography. That left one number in square kilometers for each country.

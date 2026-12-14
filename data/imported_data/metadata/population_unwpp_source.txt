@@ -1,6 +1,6 @@
 Data file name: population_unwpp.csv
-Source: UN World Population Prospects 2024 historical estimates, processed by Our World in Data. Full CSV downloaded from the provider. Population is the midyear estimate in people.
+Source: I downloaded the UN World Population Prospects 2024 historical estimates from Our World in Data. The numbers count people at midyear.
 URL: https://ourworldindata.org/grapher/population-unwpp.csv?v=1&csvType=full&useColumnShortNames=false
 Date accessed: 2026-12-13
 Import script: scripts/import.qmd
-Notes: 19,388 source rows. Source details: https://ourworldindata.org/grapher/population-unwpp
+Notes: The full CSV has 19,388 rows. Source details: https://ourworldindata.org/grapher/population-unwpp

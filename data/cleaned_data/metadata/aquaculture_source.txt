@@ -1,3 +1,3 @@
 Data file name: aquaculture.csv
 Cleaning script: scripts/cleaning.qmd
-Notes: Filtered wb_aquaculture.json to the four countries and 2010–2023. Flattened the observation records and retained the ISO alpha-3 key, year, and aquaculture production in metric tonnes.
+Notes: I opened the records in wb_aquaculture.json and kept the country code, year, and farmed production in metric tonnes for my four countries from 2010 to 2023.

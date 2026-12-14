@@ -3,51 +3,44 @@ Armonium Simachew
 
 File: fish_without_a_coast.csv
 Unit of observation: one country and one calendar year
-Coverage: Ethiopia, Zambia, Uganda, and Rwanda, 2010–2023
+Coverage: Ethiopia, Zambia, Uganda, and Rwanda, 2010-2023
 Structure: 56 rows and 9 columns
 Unique key: country_code and year
 
 Variable: country_code
 Type: nominal
-Definition: ISO alpha-3 code. ETH = Ethiopia, ZMB = Zambia, UGA = Uganda,
-and RWA = Rwanda.
+Definition: The three-letter ISO alpha-3 code I used for each country. ETH is Ethiopia, ZMB is Zambia, UGA is Uganda, and RWA is Rwanda.
 
 Variable: year
 Type: discrete
-Definition: Calendar year from 2010 to 2023.
+Definition: The calendar year, from 2010 through 2023.
 
 Variable: wild_capture_tonnes
 Type: continuous
-Definition: World Bank capture fisheries production during the year, in metric tonnes.
+Definition: Wild capture fisheries production for the year, in metric tonnes. I got this from the World Bank.
 
 Variable: aquaculture_tonnes
 Type: continuous
-Definition: World Bank aquaculture production during the year, in metric tonnes.
+Definition: Farmed fish production for the year, in metric tonnes. I got this from a separate World Bank indicator.
 
 Variable: population
 Type: discrete
-Definition: UN World Population Prospects midyear population estimate, in people.
+Definition: The UN World Population Prospects midyear estimate, in people.
 
 Variable: domestic_production_kg_per_person
 Type: continuous
-Definition: Wild capture plus aquaculture, multiplied by 1,000 to convert tonnes
-to kilograms, then divided by midyear population. Units are kg/person/year.
+Definition: I added wild capture and farmed production, multiplied the total by 1,000 to get kilograms, and divided by midyear population. Units are kg/person/year.
 
 Variable: fish_food_kg_per_person
 Type: continuous
-Definition: FAOSTAT fish and seafood available for food, in kg/person/year,
-as processed by Our World in Data. Availability can exceed food actually eaten.
+Definition: Fish and seafood available for food in the FAOSTAT figures shared by Our World in Data. Units are kg/person/year. Availability can be higher than the amount people actually eat.
 
 Variable: farmed_share_pct
 Type: continuous
-Definition: Aquaculture tonnes divided by total domestic production tonnes,
-multiplied by 100. Units are percent on a 0–100 scale.
+Definition: The farmed tonnage divided by total domestic production tonnage, times 100. Units are percent on a 0-100 scale.
 
 Variable: water_area_km2
 Type: continuous
-Definition: Geographic water area in square kilometres from the 2025 archived
-CIA World Factbook country profile. This value is fixed across years within a country.
+Definition: The water area in square kilometers from the country's 2025 CIA World Factbook page. I use the same number for each year in a country.
 
-Missing values: Any missing source observation remains missing. A derived value
-is missing when any required input is missing or its denominator is zero.
-Reported source zeros are retained. This release has no missing data cells.
+Missing values: I kept reported zeros. If an input is missing or a denominator is zero, I leave the calculation missing. There are no missing values in this file.

@@ -1,3 +1,3 @@
 Data file name: capture.csv
 Cleaning script: scripts/cleaning.qmd
-Notes: Filtered wb_capture.json to the four countries and 2010–2023. Flattened the observation records and retained the ISO alpha-3 key, year, and capture production in metric tonnes.
+Notes: I opened wb_capture.json and kept wild capture in metric tonnes, along with the country code and year. I used my four countries from 2010 to 2023.
