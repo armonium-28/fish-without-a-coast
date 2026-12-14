@@ -4,8 +4,8 @@ author: "Armonium Simachew"
 format: html
 ---
 
-I started with one row for each country and year in the annual sources. I wanted
-to keep that same layout in the final table.
+Each annual source has one row per country and year. The final table keeps
+that layout.
 
 ```{r}
 library(dplyr)
@@ -23,7 +23,7 @@ study_years <- 2010:2023
 
 The World Bank puts the yearly records in the second part of each JSON file. I
 opened those records and kept the country code, year, and production in metric
-tonnes.
+tons.
 
 ```{r}
 # both World Bank files have the same layout
@@ -47,8 +47,8 @@ aquaculture <- read_production("../data/imported_data/wb_aquaculture.json", "ER.
 
 ## Population and fish available for food
 
-I kept the same four countries and years from both CSVs. The FAO column is
-already in kilograms per person per year.
+Both CSVs are filtered to the same four countries and years. The FAO column
+is already in kilograms per person per year.
 
 ```{r}
 # give both tables the same names for the join columns
@@ -67,8 +67,8 @@ food_supply <- read_csv("../data/imported_data/fish_food_supply.csv", show_col_t
 
 ## Water area
 
-I looked under Geography for the line labeled water. I used one area value for
-each country across all 14 years.
+Under Geography, the line labeled water gives the area I use for each country
+across all 14 years.
 
 ```{r}
 # keep the water line and take out the commas before converting it
@@ -96,9 +96,9 @@ water_area <- tibble(
 
 ## Join and check the rows
 
-I joined the annual tables by country and year. The water table only needed the
-country code. I checked for repeated rows and compared the result with the 56
-country-year pairs I expected.
+The annual tables join by country and year. The water table only needs the
+country code. I checked for repeated rows and compared the result with the
+56 country-year pairs I expected.
 
 ```{r}
 # start from the capture table and match the other measures
@@ -123,9 +123,10 @@ anti_join(expected, key_counts, by = join_by(country_code, year))
 
 ## Calculate and save the final table
 
-I added wild capture and farmed production, converted the total to kilograms,
-and divided it by population. I also calculated what percent of that total
-came from farms. When a denominator is zero, I leave the result missing.
+Domestic production per person adds wild capture and farmed production,
+converts the total to kilograms, and divides it by population. The farmed
+share is the percentage of that total that came from farms. When a
+denominator is zero, I leave the result missing.
 
 ```{r}
 # keep the food supply number as its own column

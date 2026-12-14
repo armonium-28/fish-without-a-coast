@@ -1,3 +1,3 @@
 Data file name: population.csv
 Cleaning script: scripts/cleaning.qmd
-Notes: I kept the midyear population in people for each of my four countries from 2010 to 2023. I used country code and year to match it with the other tables.
+Notes: The table keeps midyear population in people for the four countries from 2010 to 2023. Country code and year link it to the other annual tables.

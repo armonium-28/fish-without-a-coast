@@ -1,3 +1,3 @@
 Data file name: water_area.csv
 Cleaning script: scripts/cleaning.qmd
-Notes: I opened each of the four saved Factbook pages and picked the line labeled water under Geography. That left one number in square kilometers for each country.
+Notes: The line labeled water under Geography gives one area in square kilometers for each country. The values come from the four saved Factbook pages.

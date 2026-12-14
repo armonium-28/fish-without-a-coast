@@ -1,6 +1,6 @@
 Data file name: wb_aquaculture.json
-Source: I made a separate World Bank API request for ER.FSH.AQUA.MT, the indicator for farmed fish production in metric tonnes.
+Source: A separate World Bank API request pulls ER.FSH.AQUA.MT, the indicator for farmed fish production in metric tons.
 URL: https://api.worldbank.org/v2/country/ETH;ZMB;UGA;RWA/indicator/ER.FSH.AQUA.MT?date=2010:2023&format=json&per_page=100
 Date accessed: 2026-12-13
 Import script: scripts/import.qmd
-Notes: I got 56 country-year records. Indicator details: https://data.worldbank.org/indicator/ER.FSH.AQUA.MT
+Notes: The request returned 56 country-year records. Indicator details: https://data.worldbank.org/indicator/ER.FSH.AQUA.MT

@@ -1,5 +1,5 @@
 Data file name: factbook_eth.html
-Source: I saved the full Ethiopia profile shown in The Factbook’s 2025 archive.
+Source: The full Ethiopia profile comes from The Factbook archive of the 2025 CIA World Factbook.
 URL: https://www.thefactbook.org/ethiopia
 Date accessed: 2026-12-13
 Import script: scripts/import.qmd

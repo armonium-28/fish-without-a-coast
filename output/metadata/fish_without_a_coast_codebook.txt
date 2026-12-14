@@ -17,11 +17,11 @@ Definition: The calendar year, from 2010 through 2023.
 
 Variable: wild_capture_tonnes
 Type: continuous
-Definition: Wild capture fisheries production for the year, in metric tonnes. I got this from the World Bank.
+Definition: Wild capture fisheries production for the year, in metric tons, from the World Bank.
 
 Variable: aquaculture_tonnes
 Type: continuous
-Definition: Farmed fish production for the year, in metric tonnes. I got this from a separate World Bank indicator.
+Definition: Farmed fish production for the year, in metric tons, from a separate World Bank indicator.
 
 Variable: population
 Type: discrete
@@ -29,7 +29,7 @@ Definition: The UN World Population Prospects midyear estimate, in people.
 
 Variable: domestic_production_kg_per_person
 Type: continuous
-Definition: I added wild capture and farmed production, multiplied the total by 1,000 to get kilograms, and divided by midyear population. Units are kg/person/year.
+Definition: Wild capture and farmed production are added, converted to kilograms by multiplying by 1,000, and divided by midyear population. Units are kg/person/year.
 
 Variable: fish_food_kg_per_person
 Type: continuous
@@ -41,6 +41,6 @@ Definition: The farmed tonnage divided by total domestic production tonnage, tim
 
 Variable: water_area_km2
 Type: continuous
-Definition: The water area in square kilometers from the country's 2025 CIA World Factbook page. I use the same number for each year in a country.
+Definition: Water area in square kilometers from The Factbook archive of the 2025 CIA World Factbook. The value is the same for each year in a country.
 
-Missing values: I kept reported zeros. If an input is missing or a denominator is zero, I leave the calculation missing. There are no missing values in this file.
+Missing values: Reported zeros are kept. If an input is missing or a denominator is zero, the calculation is missing. This file has no missing values.

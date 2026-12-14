@@ -1,5 +1,5 @@
 Data file name: factbook_zmb.html
-Source: I kept Zambia’s full 2025 country page from The Factbook.
+Source: Zambia's full country page comes from The Factbook archive of the 2025 CIA World Factbook.
 URL: https://www.thefactbook.org/zambia
 Date accessed: 2026-12-13
 Import script: scripts/import.qmd

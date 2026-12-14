@@ -1,5 +1,5 @@
 Data file name: fish_food_supply.csv
-Source: I downloaded the FAOSTAT Food Balances table from Our World in Data. It gives fish and seafood available for food in kilograms per person for each year.
+Source: The FAOSTAT Food Balances table comes from Our World in Data. It gives annual fish and seafood available for food in kilograms per person.
 URL: https://ourworldindata.org/grapher/fish-and-seafood-consumption-per-capita.csv?v=1&csvType=full&useColumnShortNames=false
 Date accessed: 2026-12-13
 Import script: scripts/import.qmd

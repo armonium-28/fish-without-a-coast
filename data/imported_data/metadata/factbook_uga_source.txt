@@ -1,5 +1,5 @@
 Data file name: factbook_uga.html
-Source: I saved the 2025 Uganda page from The Factbook, including its geography section.
+Source: Uganda's saved file includes the geography section of the full 2025 CIA World Factbook page from The Factbook.
 URL: https://www.thefactbook.org/uganda
 Date accessed: 2026-12-13
 Import script: scripts/import.qmd

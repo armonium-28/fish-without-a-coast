@@ -1,5 +1,5 @@
 Data file name: factbook_rwa.html
-Source: I used the full Rwanda profile from The Factbook’s 2025 archive.
+Source: For Rwanda, I saved the full 2025 CIA World Factbook country page from The Factbook.
 URL: https://www.thefactbook.org/rwanda
 Date accessed: 2026-12-13
 Import script: scripts/import.qmd

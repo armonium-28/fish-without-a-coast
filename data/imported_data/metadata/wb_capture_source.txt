@@ -1,6 +1,6 @@
 Data file name: wb_capture.json
-Source: I pulled the World Bank indicator ER.FSH.CAPT.MT for wild capture fisheries. The JSON response gives production in metric tonnes.
+Source: The World Bank indicator ER.FSH.CAPT.MT tracks wild capture fisheries. The JSON response gives production in metric tons.
 URL: https://api.worldbank.org/v2/country/ETH;ZMB;UGA;RWA/indicator/ER.FSH.CAPT.MT?date=2010:2023&format=json&per_page=100
 Date accessed: 2026-12-13
 Import script: scripts/import.qmd
-Notes: I got 56 country-year records. Indicator details: https://data.worldbank.org/indicator/ER.FSH.CAPT.MT
+Notes: The request returned 56 country-year records. Indicator details: https://data.worldbank.org/indicator/ER.FSH.CAPT.MT

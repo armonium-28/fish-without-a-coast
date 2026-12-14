@@ -4,8 +4,8 @@ author: "Armonium Simachew"
 format: html
 ---
 
-I pulled annual data for Ethiopia, Zambia, Uganda, and Rwanda from 2010 to 2023.
-I kept the original files so I can run the cleaning step again with the same data.
+These annual files cover Ethiopia, Zambia, Uganda, and Rwanda from 2010 to 2023.
+I kept the originals so I can rerun the cleaning step with the same data.
 
 ```{r}
 library(httr2)
@@ -20,7 +20,7 @@ study_years <- 2010:2023
 
 ## World Bank capture fisheries
 
-I used the World Bank's capture indicator for wild fish production in metric tonnes.
+The World Bank's capture indicator gives wild fish production in metric tons.
 
 ```{r}
 # pull capture data for my four countries, 2010-2023
@@ -42,7 +42,7 @@ str(capture_records[[1]])
 
 ## World Bank aquaculture
 
-I made a separate request for farmed fish production, also in metric tonnes.
+A separate World Bank request gives farmed fish production, also in metric tons.
 
 ```{r}
 # pull aquaculture data for the same four countries and years
@@ -63,7 +63,7 @@ str(aquaculture_records[[1]])
 
 ## Population CSV
 
-I got the UN population estimates from Our World in Data. I use the population
+The UN population estimates come from Our World in Data. I use the population
 count to calculate domestic fish production per person.
 
 ```{r}
@@ -87,8 +87,8 @@ nrow(population_scope)
 
 ## Fish available for food CSV
 
-I got the FAO figures through Our World in Data. The numbers are already in
-kilograms per person per year.
+The FAO figures come from Our World in Data and are already in kilograms per
+person per year.
 
 ```{r}
 food_url <- "https://ourworldindata.org/grapher/fish-and-seafood-consumption-per-capita.csv?v=1&csvType=full&useColumnShortNames=false"
@@ -112,9 +112,9 @@ nrow(food_scope)
 
 ## 2025 Factbook pages
 
-I saved the full country pages in Edge after the Factbook returned 403 when I
-tried to open them in R. I check the page titles here and pull the water areas
-in the cleaning script.
+The pages come from The Factbook, an archive of the 2025 CIA World Factbook.
+I saved the full pages in Edge after R got a 403. This script checks the page
+titles, and the cleaning script pulls the water areas.
 
 ```{r}
 # try each page in R and use my browser copy if the request fails
