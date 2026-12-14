@@ -24,10 +24,11 @@ The World Bank's capture indicator gives wild fish production in metric tons.
 
 ```{r}
 # pull capture data for my four countries, 2010-2023
-capture_url <- "https://api.worldbank.org/v2/country/ETH;ZMB;UGA;RWA/indicator/ER.FSH.CAPT.MT?date=2010:2023&format=json&per_page=100"
+capture_url <-
+  "https://api.worldbank.org/v2/country/ETH;ZMB;UGA;RWA/indicator/ER.FSH.CAPT.MT?date=2010:2023&format=json&per_page=100"
 capture_path <- "../data/imported_data/wb_capture.json"
 
-# keep the files I already used to make the final CSV
+# Keep the saved inputs so the final CSV can be rebuilt from the same files.
 if (!file.exists(capture_path)) {
   capture_response <- request(capture_url) |> req_perform()
   capture_text <- resp_body_string(capture_response)
@@ -46,7 +47,8 @@ A separate World Bank request gives farmed fish production, also in metric tons.
 
 ```{r}
 # pull aquaculture data for the same four countries and years
-aquaculture_url <- "https://api.worldbank.org/v2/country/ETH;ZMB;UGA;RWA/indicator/ER.FSH.AQUA.MT?date=2010:2023&format=json&per_page=100"
+aquaculture_url <-
+  "https://api.worldbank.org/v2/country/ETH;ZMB;UGA;RWA/indicator/ER.FSH.AQUA.MT?date=2010:2023&format=json&per_page=100"
 aquaculture_path <- "../data/imported_data/wb_aquaculture.json"
 
 if (!file.exists(aquaculture_path)) {
@@ -67,7 +69,8 @@ The UN population estimates come from Our World in Data. I use the population
 count to calculate domestic fish production per person.
 
 ```{r}
-population_url <- "https://ourworldindata.org/grapher/population-unwpp.csv?v=1&csvType=full&useColumnShortNames=false"
+population_url <-
+  "https://ourworldindata.org/grapher/population-unwpp.csv?v=1&csvType=full&useColumnShortNames=false"
 population_path <- "../data/imported_data/population_unwpp.csv"
 
 # look at the download before saving the full table
@@ -91,7 +94,8 @@ The FAO figures come from Our World in Data and are already in kilograms per
 person per year.
 
 ```{r}
-food_url <- "https://ourworldindata.org/grapher/fish-and-seafood-consumption-per-capita.csv?v=1&csvType=full&useColumnShortNames=false"
+food_url <-
+  "https://ourworldindata.org/grapher/fish-and-seafood-consumption-per-capita.csv?v=1&csvType=full&useColumnShortNames=false"
 food_path <- "../data/imported_data/fish_food_supply.csv"
 
 # save the full table so I can see which rows came from the source
@@ -109,7 +113,6 @@ food_scope <- food_supply |>
 nrow(food_scope)
 ```
 
-
 ## 2025 Factbook pages
 
 The pages come from The Factbook, an archive of the 2025 CIA World Factbook.
@@ -117,7 +120,7 @@ I saved the full pages in Edge after R got a 403. This script checks the page
 titles, and the cleaning script pulls the water areas.
 
 ```{r}
-# try each page in R and use my browser copy if the request fails
+# Use the browser copy if R cannot open the live page.
 open_factbook <- function(url, path, country) {
   tryCatch(
     read_html(url),
@@ -129,16 +132,20 @@ open_factbook <- function(url, path, country) {
 }
 
 ethiopia <- open_factbook(
-  "https://www.thefactbook.org/ethiopia", "../data/imported_data/factbook_eth.html", "Ethiopia"
+  "https://www.thefactbook.org/ethiopia", "../data/imported_data/factbook_eth.html",
+  "Ethiopia"
 )
 zambia <- open_factbook(
-  "https://www.thefactbook.org/zambia", "../data/imported_data/factbook_zmb.html", "Zambia"
+  "https://www.thefactbook.org/zambia", "../data/imported_data/factbook_zmb.html",
+  "Zambia"
 )
 uganda <- open_factbook(
-  "https://www.thefactbook.org/uganda", "../data/imported_data/factbook_uga.html", "Uganda"
+  "https://www.thefactbook.org/uganda", "../data/imported_data/factbook_uga.html",
+  "Uganda"
 )
 rwanda <- open_factbook(
-  "https://www.thefactbook.org/rwanda", "../data/imported_data/factbook_rwa.html", "Rwanda"
+  "https://www.thefactbook.org/rwanda", "../data/imported_data/factbook_rwa.html",
+  "Rwanda"
 )
 
 # check that I opened the country profiles

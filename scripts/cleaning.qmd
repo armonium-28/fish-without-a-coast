@@ -71,7 +71,7 @@ Under Geography, the line labeled water gives the area I use for each country
 across all 14 years.
 
 ```{r}
-# keep the water line and take out the commas before converting it
+# Select the row labeled "water:" before removing commas from the value.
 read_water_area <- function(path) {
   lines <- read_html(path) |>
     html_elements("#section-geography .sub .ln")
@@ -115,7 +115,7 @@ expected <- bind_rows(
   tibble(country_code = "RWA", year = study_years)
 )
 
-# both checks should show zero rows
+# Look for duplicate keys and any expected country-years that are missing.
 key_counts <- combined |> count(country_code, year)
 key_counts |> filter(n > 1)
 anti_join(expected, key_counts, by = join_by(country_code, year))
@@ -134,14 +134,19 @@ final_data <- combined |>
   mutate(
     total_tonnes = wild_capture_tonnes + aquaculture_tonnes,
     domestic_production_kg_per_person = if_else(
-      population > 0, total_tonnes * 1000 / population, NA_real_
+      population > 0,
+      total_tonnes * 1000 / population,
+      NA_real_
     ),
     farmed_share_pct = if_else(
-      total_tonnes > 0, aquaculture_tonnes * 100 / total_tonnes, NA_real_
+      total_tonnes > 0,
+      aquaculture_tonnes * 100 / total_tonnes,
+      NA_real_
     )
   ) |>
   select(
-    country_code, year, wild_capture_tonnes, aquaculture_tonnes, population,
+    country_code, year,
+    wild_capture_tonnes, aquaculture_tonnes, population,
     domestic_production_kg_per_person, fish_food_kg_per_person,
     farmed_share_pct, water_area_km2
   ) |>
