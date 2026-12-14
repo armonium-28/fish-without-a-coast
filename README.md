@@ -25,7 +25,9 @@ The project runs in R and Quarto with dplyr (1.1.0 or newer), tidyr, readr, stri
     quarto render scripts/import.qmd
     quarto render scripts/cleaning.qmd
 
-The first script checks the source files and downloads any missing annual files. The Factbook gave me a 403 in R, so I saved the full pages in my browser. The second script reads the saved files, joins the annual tables by country and year, and adds water area by country. It writes the CSV in the output folder. Each country uses the same water area in every year.
+The import script downloads annual source files when a saved copy is missing. The Factbook gave me a 403 in R, so I saved the four full pages in my browser.
+
+The cleaning script joins the annual tables by country and year and adds one water-area value per country. That value stays the same across years. The script writes the finished CSV to the output folder.
 
 ## What I found
 
