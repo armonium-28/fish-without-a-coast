@@ -23,17 +23,15 @@ study_years <- 2010:2023
 I used the World Bank's capture indicator for wild fish production in metric tonnes.
 
 ```{r}
-# pull capture data for my four countries, 2010–2023
+# pull capture data for my four countries, 2010-2023
 capture_url <- "https://api.worldbank.org/v2/country/ETH;ZMB;UGA;RWA/indicator/ER.FSH.CAPT.MT?date=2010:2023&format=json&per_page=100"
 capture_path <- "../data/imported_data/wb_capture.json"
 
 # keep the files I already used to make the final CSV
 if (!file.exists(capture_path)) {
   capture_response <- request(capture_url) |> req_perform()
-  if (resp_status(capture_response) == 200) {
-    capture_text <- resp_body_string(capture_response)
-    write_file(capture_text, capture_path)
-  }
+  capture_text <- resp_body_string(capture_response)
+  write_file(capture_text, capture_path)
 }
 
 # look at the records and check what one row contains
@@ -53,10 +51,8 @@ aquaculture_path <- "../data/imported_data/wb_aquaculture.json"
 
 if (!file.exists(aquaculture_path)) {
   aquaculture_response <- request(aquaculture_url) |> req_perform()
-  if (resp_status(aquaculture_response) == 200) {
-    aquaculture_text <- resp_body_string(aquaculture_response)
-    write_file(aquaculture_text, aquaculture_path)
-  }
+  aquaculture_text <- resp_body_string(aquaculture_response)
+  write_file(aquaculture_text, aquaculture_path)
 }
 
 # the records are in the second part of the response again
@@ -124,7 +120,7 @@ in the cleaning script.
 # try each page in R and use my browser copy if the request fails
 open_factbook <- function(url, path, country) {
   tryCatch(
-    suppressWarnings(read_html(url)),
+    read_html(url),
     error = function(e) {
       message("The Factbook page did not open in R, so I used my saved page for ", country, ".")
       read_html(path)

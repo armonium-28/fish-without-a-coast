@@ -76,7 +76,7 @@ read_water_area <- function(path) {
   lines <- read_html(path) |>
     html_elements("#section-geography .sub .ln")
   labels <- lines |> html_element(".pk") |> html_text2()
-  lines[labels %in% "water:"] |>
+  lines[which(labels == "water:")] |>
     html_text2() |>
     str_extract("[0-9,]+") |>
     str_replace_all(",", "") |>
