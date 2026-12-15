@@ -23,7 +23,7 @@ study_years <- 2010:2023
 The World Bank's capture indicator gives wild fish production in metric tons.
 
 ```{r}
-# pull capture data for my four countries, 2010-2023
+# Request capture data for the four countries from 2010 to 2023.
 capture_url <-
   "https://api.worldbank.org/v2/country/ETH;ZMB;UGA;RWA/indicator/ER.FSH.CAPT.MT?date=2010:2023&format=json&per_page=100"
 capture_path <- "../data/imported_data/wb_capture.json"
@@ -35,7 +35,7 @@ if (!file.exists(capture_path)) {
   write_file(capture_text, capture_path)
 }
 
-# look at the records and check what one row contains
+# Check how many records came back and what one contains.
 capture_records <- parse_json(read_file(capture_path))[[2]]
 length(capture_records)
 str(capture_records[[1]])
@@ -46,7 +46,7 @@ str(capture_records[[1]])
 A separate World Bank request gives farmed fish production, also in metric tons.
 
 ```{r}
-# pull aquaculture data for the same four countries and years
+# Request aquaculture data for the same countries and years.
 aquaculture_url <-
   "https://api.worldbank.org/v2/country/ETH;ZMB;UGA;RWA/indicator/ER.FSH.AQUA.MT?date=2010:2023&format=json&per_page=100"
 aquaculture_path <- "../data/imported_data/wb_aquaculture.json"
@@ -57,7 +57,7 @@ if (!file.exists(aquaculture_path)) {
   write_file(aquaculture_text, aquaculture_path)
 }
 
-# the records are in the second part of the response again
+# The annual records are in the second part of the response.
 aquaculture_records <- parse_json(read_file(aquaculture_path))[[2]]
 length(aquaculture_records)
 str(aquaculture_records[[1]])
@@ -114,19 +114,23 @@ nrow(food_scope)
 ## 2025 Factbook pages
 
 The pages come from The Factbook, an archive of the 2025 CIA World Factbook.
-I saved the full pages in Edge after R got a 403. This script checks the page
-titles, and the cleaning script pulls the water areas.
+R got a 403, so I saved the full pages in Edge. The import script checks the
+live pages and always opens the saved copies. The cleaning script reads the
+water areas from those copies.
 
 ```{r}
-# Use the browser copy if R cannot open the live page.
+# Check the live page, then read the same saved copy used in cleaning.qmd.
 open_factbook <- function(url, path, country) {
   tryCatch(
-    read_html(url),
+    read_html(url) |>
+      html_element("title") |>
+      html_text2() |>
+      print(),
     error = function(e) {
-      message("The Factbook page did not open in R, so I used my saved page for ", country, ".")
-      read_html(path)
+      message("Live Factbook request failed for ", country, ". Checking the saved page.")
     }
   )
+  read_html(path)
 }
 
 ethiopia <- open_factbook(
@@ -146,7 +150,7 @@ rwanda <- open_factbook(
   "Rwanda"
 )
 
-# check that I opened the country profiles
+# Check the titles of the saved country profiles.
 ethiopia |> html_element("title") |> html_text2()
 zambia |> html_element("title") |> html_text2()
 uganda |> html_element("title") |> html_text2()
