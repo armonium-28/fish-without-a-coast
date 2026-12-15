@@ -73,15 +73,14 @@ population_url <-
   "https://ourworldindata.org/grapher/population-unwpp.csv?v=1&csvType=full&useColumnShortNames=false"
 population_path <- "../data/imported_data/population_unwpp.csv"
 
-# look at the download before saving the full table
+# Preview the table after downloading it or reading the saved copy.
 if (!file.exists(population_path)) {
   population <- read_csv(population_url, show_col_types = FALSE)
-  head(population)
   write_csv(population, population_path)
 } else {
   population <- read_csv(population_path, show_col_types = FALSE)
-  head(population)
 }
+head(population)
 
 population_scope <- population |>
   filter(Code %in% countries, Year %in% study_years)
@@ -98,15 +97,14 @@ food_url <-
   "https://ourworldindata.org/grapher/fish-and-seafood-consumption-per-capita.csv?v=1&csvType=full&useColumnShortNames=false"
 food_path <- "../data/imported_data/fish_food_supply.csv"
 
-# save the full table so I can see which rows came from the source
+# Keep the full table before filtering to the project countries.
 if (!file.exists(food_path)) {
   food_supply <- read_csv(food_url, show_col_types = FALSE)
-  head(food_supply)
   write_csv(food_supply, food_path)
 } else {
   food_supply <- read_csv(food_path, show_col_types = FALSE)
-  head(food_supply)
 }
+head(food_supply)
 
 food_scope <- food_supply |>
   filter(Code %in% countries, Year %in% study_years)
