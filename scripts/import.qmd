@@ -29,11 +29,10 @@ capture_url <-
 capture_path <- "../data/imported_data/wb_capture.json"
 
 # Keep the saved inputs so the final CSV can be rebuilt from the same files.
-if (!file.exists(capture_path)) {
-  capture_response <- request(capture_url) |> req_perform()
+if (!file.exists(capture_path)) 
+{capture_response <- request(capture_url) |> req_perform()
   capture_text <- resp_body_string(capture_response)
-  write_file(capture_text, capture_path)
-}
+  write_file(capture_text, capture_path)}
 
 # Check how many records came back and what one contains.
 capture_records <- parse_json(read_file(capture_path))[[2]]
@@ -51,11 +50,10 @@ aquaculture_url <-
   "https://api.worldbank.org/v2/country/ETH;ZMB;UGA;RWA/indicator/ER.FSH.AQUA.MT?date=2010:2023&format=json&per_page=100"
 aquaculture_path <- "../data/imported_data/wb_aquaculture.json"
 
-if (!file.exists(aquaculture_path)) {
-  aquaculture_response <- request(aquaculture_url) |> req_perform()
+if (!file.exists(aquaculture_path)) 
+{aquaculture_response <- request(aquaculture_url) |> req_perform()
   aquaculture_text <- resp_body_string(aquaculture_response)
-  write_file(aquaculture_text, aquaculture_path)
-}
+  write_file(aquaculture_text, aquaculture_path)}
 
 # The annual records are in the second part of the response.
 aquaculture_records <- parse_json(read_file(aquaculture_path))[[2]]
@@ -76,10 +74,8 @@ population_path <- "../data/imported_data/population_unwpp.csv"
 # Preview the table after downloading it or reading the saved copy.
 if (!file.exists(population_path)) {
   population <- read_csv(population_url, show_col_types = FALSE)
-  write_csv(population, population_path)
-} else {
-  population <- read_csv(population_path, show_col_types = FALSE)
-}
+  write_csv(population, population_path)} 
+else {population <- read_csv(population_path, show_col_types = FALSE)}
 head(population)
 
 population_scope <- population |>
@@ -93,17 +89,13 @@ The FAO figures come from Our World in Data and are already in kilograms per
 person per year.
 
 ```{r}
-food_url <-
-  "https://ourworldindata.org/grapher/fish-and-seafood-consumption-per-capita.csv?v=1&csvType=full&useColumnShortNames=false"
+food_url <- "https://ourworldindata.org/grapher/fish-and-seafood-consumption-per-capita.csv?v=1&csvType=full&useColumnShortNames=false"
 food_path <- "../data/imported_data/fish_food_supply.csv"
 
 # Keep the full table before filtering to the project countries.
-if (!file.exists(food_path)) {
-  food_supply <- read_csv(food_url, show_col_types = FALSE)
-  write_csv(food_supply, food_path)
-} else {
-  food_supply <- read_csv(food_path, show_col_types = FALSE)
-}
+if (!file.exists(food_path))
+{food_supply <- read_csv(food_url, show_col_types = FALSE)
+  write_csv(food_supply, food_path)} else {food_supply <- read_csv(food_path, show_col_types = FALSE)}
 head(food_supply)
 
 food_scope <- food_supply |>
@@ -126,29 +118,20 @@ open_factbook <- function(url, path, country) {
       html_element("title") |>
       html_text2() |>
       print(),
-    error = function(e) {
-      message("Live Factbook request failed for ", country, ". Checking the saved page.")
-    }
-  )
-  read_html(path)
-}
+    error = function(e) {message("Live Factbook request failed for ", country, ". Checking the saved page.")} ) read_html(path)}
 
 ethiopia <- open_factbook(
   "https://www.thefactbook.org/ethiopia", "../data/imported_data/factbook_eth.html",
-  "Ethiopia"
-)
+  "Ethiopia")
 zambia <- open_factbook(
   "https://www.thefactbook.org/zambia", "../data/imported_data/factbook_zmb.html",
-  "Zambia"
-)
+  "Zambia")
 uganda <- open_factbook(
   "https://www.thefactbook.org/uganda", "../data/imported_data/factbook_uga.html",
-  "Uganda"
-)
+  "Uganda")
 rwanda <- open_factbook(
   "https://www.thefactbook.org/rwanda", "../data/imported_data/factbook_rwa.html",
-  "Rwanda"
-)
+  "Rwanda")
 
 # Check the titles of the saved country profiles.
 ethiopia |> html_element("title") |> html_text2()
