@@ -1,3 +1,3 @@
 Data file name: aquaculture.csv
 Cleaning script: scripts/cleaning.qmd
-Notes: From wb_aquaculture.json, this table keeps annual farmed fish production in metric tons for all four countries from 2010 to 2023. The keys are country code and year.
+Notes: One row per country and year, 2010 to 2023. Farmed fish production in metric tons, from wb_aquaculture.json.

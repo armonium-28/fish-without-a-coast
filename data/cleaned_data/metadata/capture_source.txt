@@ -1,3 +1,3 @@
 Data file name: capture.csv
 Cleaning script: scripts/cleaning.qmd
-Notes: Wild catch comes from wb_capture.json and is measured in metric tons. This table keeps one row per country and year for the four countries from 2010 to 2023.
+Notes: One row per country and year, 2010 to 2023. Wild capture fisheries production in metric tons, from wb_capture.json.

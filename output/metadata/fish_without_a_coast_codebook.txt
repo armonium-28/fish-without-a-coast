@@ -33,7 +33,7 @@ Definition: Add wild capture and farmed production. Multiply by 1,000 to convert
 
 Variable: fish_food_kg_per_person
 Type: continuous
-Definition: Fish and seafood available for food in the FAOSTAT figures shared by Our World in Data. Units are kg/person/year. Availability can be higher than the amount people actually eat.
+Definition: Fish and seafood available for food in the FAOSTAT figures shared by Our World in Data. Units are kg/person/year. Availability can be higher than the amount people actually eat. The CSV keeps the source precision, so a value such as 0.18999998 can be shown as 0.19 in a table.
 
 Variable: farmed_share_pct
 Type: continuous
@@ -41,6 +41,6 @@ Definition: The farmed tonnage divided by total domestic production tonnage, tim
 
 Variable: water_area_km2
 Type: continuous
-Definition: Water area in square kilometers from The Factbook archive of the 2025 CIA World Factbook. The value is the same for each year in a country.
+Definition: Water area in square kilometers from The Factbook archive of the 2025 CIA World Factbook. The value is the same for each year in a country. It provides country context.
 
 Missing values: Reported zeros are kept. If an input is missing or a denominator is zero, the calculation is missing. This file has no missing values.

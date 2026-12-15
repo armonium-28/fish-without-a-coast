@@ -1,6 +1,6 @@
 Data file name: factbook_uga.html
-Source: Uganda's saved file includes the geography section of the full 2025 CIA World Factbook page from The Factbook.
+Source: Uganda country profile from The Factbook archive of the 2025 CIA World Factbook.
 URL: https://www.thefactbook.org/uganda
 Date accessed: 2026-12-13
 Import script: scripts/import.qmd
-Notes: The water entry gives 43,938 square kilometers, the largest value in my four-country table.
+Notes: The full page was saved in a browser. Geography > Area lists 43,938 square kilometers of water.

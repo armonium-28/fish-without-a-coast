@@ -21,12 +21,12 @@ study_years <- 2010:2023
 
 ## Capture and aquaculture
 
-The World Bank puts the yearly records in the second part of each JSON file. I
-opened those records and kept the country code, year, and production in metric
-tons.
+The second part of each World Bank JSON file contains the yearly records.
+I open the indicator fields with an `indicator_` prefix, then keep country
+code, year, and production in metric tons.
 
 ```{r}
-# both World Bank files have the same layout
+# Both World Bank files have the same layout.
 read_production <- function(path, indicator_code) {
   records <- read_json(path)[[2]]
   tibble(record = records) |>
@@ -51,7 +51,7 @@ Both CSVs are filtered to the same four countries and years. The FAO column
 is already in kilograms per person per year.
 
 ```{r}
-# give both tables the same names for the join columns
+# Use the same join column names in both tables.
 population <- read_csv("../data/imported_data/population_unwpp.csv", show_col_types = FALSE) |>
   filter(Code %in% countries, Year %in% study_years) |>
   mutate(year = as.integer(Year)) |>
@@ -101,7 +101,7 @@ country code. I checked for repeated rows and compared the result with the
 56 country-year pairs I expected.
 
 ```{r}
-# start from the capture table and match the other measures
+# Start with the capture table and match the other measures.
 combined <- capture |>
   left_join(aquaculture, by = join_by(country_code, year)) |>
   left_join(population, by = join_by(country_code, year)) |>
@@ -129,7 +129,7 @@ share is the percentage of that total that came from farms. When a
 denominator is zero, I leave the result missing.
 
 ```{r}
-# keep the food supply number as its own column
+# Keep food supply as a separate column.
 final_data <- combined |>
   mutate(
     total_tonnes = wild_capture_tonnes + aquaculture_tonnes,
@@ -154,7 +154,7 @@ final_data <- combined |>
 
 range(final_data$farmed_share_pct)
 
-# save the tables from before the joins and the final CSV
+# Save the separate source tables and the final CSV.
 write_csv(capture, "../data/cleaned_data/capture.csv")
 write_csv(aquaculture, "../data/cleaned_data/aquaculture.csv")
 write_csv(population, "../data/cleaned_data/population.csv")
@@ -162,7 +162,7 @@ write_csv(food_supply, "../data/cleaned_data/fish_food_supply.csv")
 write_csv(water_area, "../data/cleaned_data/water_area.csv")
 write_csv(final_data, "../output/fish_without_a_coast.csv")
 
-# reopen the CSV to check the shape and take a look
+# Reopen the CSV to check its shape.
 reopened <- read_csv("../output/fish_without_a_coast.csv", show_col_types = FALSE)
 nrow(reopened)
 ncol(reopened)

@@ -1,3 +1,3 @@
 Data file name: fish_food_supply.csv
 Cleaning script: scripts/cleaning.qmd
-Notes: The table keeps country code, year, and fish available for food in kilograms per person per year for the countries and years in the project.
+Notes: One row per country and year, 2010 to 2023. Fish available for food in kilograms per person per year.

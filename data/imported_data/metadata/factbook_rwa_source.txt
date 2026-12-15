@@ -1,6 +1,6 @@
 Data file name: factbook_rwa.html
-Source: For Rwanda, I saved the full 2025 CIA World Factbook country page from The Factbook.
+Source: Rwanda country profile from The Factbook archive of the 2025 CIA World Factbook.
 URL: https://www.thefactbook.org/rwanda
 Date accessed: 2026-12-13
 Import script: scripts/import.qmd
-Notes: The area breakdown gives 1,670 square kilometers of water.
+Notes: The full page was saved in a browser. Geography > Area lists 1,670 square kilometers of water.

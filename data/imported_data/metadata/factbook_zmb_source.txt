@@ -1,6 +1,6 @@
 Data file name: factbook_zmb.html
-Source: Zambia's full country page comes from The Factbook archive of the 2025 CIA World Factbook.
+Source: Zambia country profile from The Factbook archive of the 2025 CIA World Factbook.
 URL: https://www.thefactbook.org/zambia
 Date accessed: 2026-12-13
 Import script: scripts/import.qmd
-Notes: Under Area, Zambia reports 9,220 square kilometers of water.
+Notes: The full page was saved in a browser. Geography > Area lists 9,220 square kilometers of water.

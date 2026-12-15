@@ -27,7 +27,7 @@ The project runs in R and Quarto with dplyr (1.1.0 or newer), tidyr, readr, stri
 
 The import script downloads annual source files when a saved copy is missing. The Factbook gave me a 403 in R, so I saved the four full pages in my browser.
 
-The cleaning script joins the annual tables by country and year and adds one water-area value per country. That value stays the same across years. The script writes the finished CSV to the output folder.
+The cleaning script joins the annual tables by country and year. It adds water area from the 2025 Factbook as a country reference, so each country has the same water-area value in all 14 rows. Water area provides context and is outside both calculations below. The finished CSV is in the output folder.
 
 ## What I found
 
@@ -40,7 +40,7 @@ From 2010 to 2023, farming accounted for about 80% of Zambia's increase in total
 | Uganda | 89.6% | 10.4% | 5 of 13 | 4 of 5 |
 | Rwanda | 73.6% | 26.4% | 10 of 13 | 8 of 10 |
 
-Across the four countries, fish available for food per person also rose in 23 of the 33 country-years when production per person rose, about 70% of the time. I compared each year with the previous year in the same country, so the first comparison is 2011 against 2010. Trade, other uses, and losses can affect how much fish is available for food. These data can't tell which of those factors explains a particular gap.
+Food availability per person rose in 23 of the 33 country-years when production per person rose (70%). It also rose in 9 of the 19 country-years when production stayed flat or fell (47%). The comparison starts with 2011 against 2010 for each country. The dataset does not track trade, nonfood uses, or losses, so it cannot explain why the two measures diverged in a given year.
 
 ## License and credits
 
