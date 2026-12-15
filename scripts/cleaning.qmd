@@ -27,8 +27,7 @@ code, year, and production in metric tons.
 
 ```{r}
 # Both World Bank files have the same layout.
-read_production <- function(path, indicator_code) {
-  records <- read_json(path)[[2]]
+read_production <- function(path, indicator_code) {records <- read_json(path)[[2]]
   tibble(record = records) |>
     unnest_wider(record) |>
     unnest_wider(indicator, names_sep = "_") |>
@@ -36,8 +35,7 @@ read_production <- function(path, indicator_code) {
     mutate(year = as.integer(date), value = as.numeric(value)) |>
     select(country_code = countryiso3code, year, value) |>
     filter(country_code %in% countries, year %in% study_years) |>
-    arrange(country_code, year)
-}
+    arrange(country_code, year)}
 
 capture <- read_production("../data/imported_data/wb_capture.json", "ER.FSH.CAPT.MT") |>
   rename(wild_capture_tonnes = value)
@@ -72,26 +70,18 @@ across all 14 years.
 
 ```{r}
 # Select the row labeled "water:" before removing commas from the value.
-read_water_area <- function(path) {
-  lines <- read_html(path) |>
+read_water_area <- function(path) {lines <- read_html(path) |>
     html_elements("#section-geography .sub .ln")
   labels <- lines |> html_element(".pk") |> html_text2()
   lines[which(labels == "water:")] |>
     html_text2() |>
     str_extract("[0-9,]+") |>
     str_replace_all(",", "") |>
-    as.numeric()
-}
+    as.numeric()}
 
 water_area <- tibble(
   country_code = countries,
-  water_area_km2 = c(
-    read_water_area("../data/imported_data/factbook_eth.html"),
-    read_water_area("../data/imported_data/factbook_zmb.html"),
-    read_water_area("../data/imported_data/factbook_uga.html"),
-    read_water_area("../data/imported_data/factbook_rwa.html")
-  )
-)
+  water_area_km2 = c(read_water_area("../data/imported_data/factbook_eth.html"), read_water_area("../data/imported_data/factbook_zmb.html"),read_water_area("../data/imported_data/factbook_uga.html"),read_water_area("../data/imported_data/factbook_rwa.html") ))
 ```
 
 ## Join and check the rows
@@ -112,8 +102,7 @@ expected <- bind_rows(
   tibble(country_code = "ETH", year = study_years),
   tibble(country_code = "ZMB", year = study_years),
   tibble(country_code = "UGA", year = study_years),
-  tibble(country_code = "RWA", year = study_years)
-)
+  tibble(country_code = "RWA", year = study_years))
 
 # Look for duplicate keys and any expected country-years that are missing.
 key_counts <- combined |> count(country_code, year)
@@ -136,20 +125,13 @@ final_data <- combined |>
     domestic_production_kg_per_person = if_else(
       population > 0,
       total_tonnes * 1000 / population,
-      NA_real_
-    ),
+      NA_real_),
     farmed_share_pct = if_else(
       total_tonnes > 0,
       aquaculture_tonnes * 100 / total_tonnes,
-      NA_real_
-    )
-  ) |>
-  select(
-    country_code, year,
-    wild_capture_tonnes, aquaculture_tonnes, population,
-    domestic_production_kg_per_person, fish_food_kg_per_person,
-    farmed_share_pct, water_area_km2
-  ) |>
+      NA_real_)) |>
+  select(country_code, year,wild_capture_tonnes, aquaculture_tonnes, population,
+    domestic_production_kg_per_person, fish_food_kg_per_person,farmed_share_pct, water_area_km2) |>
   arrange(country_code, year)
 
 range(final_data$farmed_share_pct)
